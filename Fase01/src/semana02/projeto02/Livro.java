@@ -1,15 +1,21 @@
 package semana02.projeto02;
 
 public abstract class Livro {
+    private final int codigo;
     private final String nome;
     private final String autor;
-    private final int numPaginas;
 
-    public Livro(String nome, String autor, int numPaginas) {
+    public Livro(int codigo, String nome, String autor) {
+        this.codigo = codigo;
         this.nome = nome;
         this.autor = autor;
-        this.numPaginas = numPaginas;
     }
+
+    public abstract int calcularPrazo();
+
+    public abstract int calcularMulta(int dias);
+
+    public abstract boolean isDisponivel();
 
     public String getNome() {
         return this.nome;
@@ -19,8 +25,8 @@ public abstract class Livro {
         return this.autor;
     }
 
-    public int getNumPaginas() {
-        return this.numPaginas;
+    public int getCodigo(){
+        return this.codigo;
     }
 }
 

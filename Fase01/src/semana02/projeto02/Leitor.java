@@ -1,19 +1,30 @@
 package semana02.projeto02;
 
-public class Leitor {
-    private String nome;
-    private int idade;
 
-    public Leitor(String nome, int idade){
+public class Leitor {
+    private final int id;
+    private String nome;
+    private int emprestimosAtivos;
+
+    public Leitor(int id, String nome, int emprestimosAtivos){
+        this.id = id;
         this.nome = nome;
-        this.idade = idade;
+        this.emprestimosAtivos = emprestimosAtivos;
+    }
+
+    public int getId(){
+        return id;
     }
 
     public String getNome() {
         return nome;
     }
 
-    public int getIdade() {
-        return idade;
+    public int getEmprestimosAtivos(){
+        return emprestimosAtivos;
+    }
+
+    public boolean limiteDeEmprestimo(){
+        return emprestimosAtivos < 3;
     }
 }
