@@ -95,7 +95,6 @@ public class Biblioteca {
     public String devolver(int codigoLivro, int idLeitor, LocalDate dataDevolucao){
         Livro lv = buscarLivro(codigoLivro);
         Leitor lt = buscarLeitor(idLeitor);
-        Emprestimo e = buscarEmprestimo(lv, lt);
 
         if (lv == null){
             return "Livro não encontrado.";
@@ -105,15 +104,18 @@ public class Biblioteca {
             return "Leitor não encontrado.";
         }
 
+        Emprestimo e = buscarEmprestimo(lv, lt);
+
         if (e == null){
             return "Não há empréstimo ativo deste livro para este leitor.";
         }
 
         e.registrarDevolucao(dataDevolucao);
-        lv.calcularMulta(e.calcularDiasDeAtraso());
+        int diasAtraso = e.calcularDiasDeAtraso();
+        int multa = lv.calcularMulta(diasAtraso);
         lv.registrarEntrada();
         lt.removerEmprestimo(e);
         emprestimos.remove(e);
-        return "Devolução registrada! Atrasou " + e.calcularDiasDeAtraso() + " dias, multa de: " + lv.calcularMulta(e.calcularDiasDeAtraso());
+        return "Devolução registrada! Atrasou " + diasAtraso + " dias, multa de: R$ " + multa;
     }
 }
