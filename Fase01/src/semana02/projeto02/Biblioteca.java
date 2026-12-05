@@ -21,8 +21,8 @@ public class Biblioteca {
         System.out.println("Livro cadastrado com sucesso!");
     }
 
-    public void cadastrarLeitor(int id, String nome, List<Emprestimo> emprestimosAtivos){
-        Leitor lt = new Leitor(id, nome, emprestimosAtivos);
+    public void cadastrarLeitor(int id, String nome){
+        Leitor lt = new Leitor(id, nome);
         leitores.add(lt);
         System.out.println("Leitor cadastrado com sucesso!");
     }
@@ -71,7 +71,15 @@ public class Biblioteca {
             return "Livro não está disponível para empréstimo";
         }
 
+        if (lt.estaCom(lv)){
+            return "Você já tem um empréstimo desse livro.";
+        }
 
+        Emprestimo e = new Emprestimo(lv, lt, hoje, hoje.plusDays(lv.calcularPrazo()));
+        lv.registrarSaida();
+        lt.adicionarEmprestimo(e);
+        emprestimos.add(e);
 
+        System.out.println("Empréstimo registrado com sucesso!");
     }
 }
