@@ -85,9 +85,35 @@ public class Biblioteca {
 
     private Emprestimo buscarEmprestimo(Livro livro, Leitor leitor){
         for (Emprestimo e : emprestimos){
-            if ( (e.getLivro()) && (e.getLeitor()) ){
-
+            if ( (e.getLivro() == livro) && (e.getLeitor() == leitor) ){
+                return e;
             }
         }
+        return null;
+    }
+
+    public String devolver(int codigoLivro, int idLeitor, LocalDate dataDevolucao){
+        Livro lv = buscarLivro(codigoLivro);
+        Leitor lt = buscarLeitor(idLeitor);
+        Emprestimo e = buscarEmprestimo(lv, lt);
+
+        if (lv == null){
+            return "Livro não encontrado.";
+        }
+
+        if (lt == null){
+            return "Leitor não encontrado.";
+        }
+
+        if (e == null){
+            return "Não há empréstimo ativo deste livro para este leitor.";
+        }
+
+        e.registrarDevolucao(dataDevolucao);
+        lv.calcularMulta(e.calcularDiasDeAtraso());
+        lv.registrarEntrada();
+        lt.removerEmprestimo(e);
+        emprestimos.remove(e);
+        return "Devolução registrada! Atrasou " + e.calcularDiasDeAtraso() + " dias, multa de: " + lv.calcularMulta(e.calcularDiasDeAtraso());
     }
 }

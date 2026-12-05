@@ -17,6 +17,10 @@ public class Emprestimo {
         this.dataPrevistaDevolucao = dataPrevistaDevolucao;
     }
 
+    public void registrarDevolucao(LocalDate data){
+        this.dataDevolucao = data;
+    }
+
     public int calcularDiasDeAtraso(){
         long diasAtraso = ChronoUnit.DAYS.between(dataPrevistaDevolucao, dataDevolucao);
         if (diasAtraso <= 0){

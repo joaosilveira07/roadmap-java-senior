@@ -14,15 +14,8 @@ public class LivroFisico extends Livro{
     }
 
     @Override
-    public int calcularMulta(int dias) {
-        int multa = 0;
-        if (dias > 14){
-            for (int i = dias; i > 14; i--){
-                multa++;
-            }
-        }
-
-        return multa;
+    public int calcularMulta(int diasAtraso) {
+        return diasAtraso;
     }
 
     @Override
