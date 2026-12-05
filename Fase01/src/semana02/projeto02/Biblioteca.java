@@ -80,6 +80,14 @@ public class Biblioteca {
         lt.adicionarEmprestimo(e);
         emprestimos.add(e);
 
-        System.out.println("Empréstimo registrado com sucesso!");
+        return "Empréstimo registrado com sucesso!";
+    }
+
+    private Emprestimo buscarEmprestimo(Livro livro, Leitor leitor){
+        for (Emprestimo e : emprestimos){
+            if ( (e.getLivro()) && (e.getLeitor()) ){
+
+            }
+        }
     }
 }

@@ -28,4 +28,8 @@ public class Emprestimo {
     public Livro getLivro(){
         return this.livro;
     }
+
+    public Leitor getLeitor(){
+        return this.leitor;
+    }
 }
