@@ -25,5 +25,7 @@ public class Emprestimo {
         return (int) diasAtraso;
     }
 
-
+    public Livro getLivro(){
+        return this.livro;
+    }
 }

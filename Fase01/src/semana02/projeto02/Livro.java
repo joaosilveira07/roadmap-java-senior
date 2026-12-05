@@ -28,5 +28,9 @@ public abstract class Livro {
     public int getCodigo(){
         return this.codigo;
     }
+
+    public abstract void registrarSaida();
+
+    public abstract void registrarEntrada();
 }
 

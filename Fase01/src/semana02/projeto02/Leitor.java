@@ -1,12 +1,14 @@
 package semana02.projeto02;
 
 
+import java.util.List;
+
 public class Leitor {
     private final int id;
     private String nome;
-    private int emprestimosAtivos;
+    private List<Emprestimo> emprestimosAtivos;
 
-    public Leitor(int id, String nome, int emprestimosAtivos){
+    public Leitor(int id, String nome, List<Emprestimo> emprestimosAtivos){
         this.id = id;
         this.nome = nome;
         this.emprestimosAtivos = emprestimosAtivos;
@@ -20,11 +22,13 @@ public class Leitor {
         return nome;
     }
 
-    public int getEmprestimosAtivos(){
-        return emprestimosAtivos;
+    public boolean estaCom(Livro livro){
+        for (){
+
+        }
     }
 
-    public boolean limiteDeEmprestimo(){
-        return emprestimosAtivos < 3;
+    public boolean podePegarMais(){
+        return emprestimosAtivos.size() < 3;
     }
 }

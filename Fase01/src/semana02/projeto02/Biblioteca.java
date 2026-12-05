@@ -1,40 +1,77 @@
 package semana02.projeto02;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Biblioteca {
-    public Livro cadastrarLivroFisico(int codigo, String nome, String autor, boolean disponivel){
-        return new LivroFisico(codigo, nome, autor, disponivel);
+    private List<Livro> livros = new ArrayList<>();
+    private List<Leitor> leitores = new ArrayList<>();
+    private List<Emprestimo> emprestimos = new ArrayList<>();
+
+    public void cadastrarLivroFisico(int codigo, String nome, String autor, boolean disponivel){
+        Livro lf = new LivroFisico(codigo, nome, autor, disponivel);
+        livros.add(lf);
+        System.out.println("Livro cadastrado com sucesso!");
     }
 
-    public Livro cadastrarLivroDigital(int codigo, String nome, String autor, int totalLicencas, int licencasEmUso){
-        return new LivroDigital(codigo, nome, autor, totalLicencas, licencasEmUso);
+    public void cadastrarLivroDigital(int codigo, String nome, String autor, int totalLicencas, int licencasEmUso){
+        Livro ld = new LivroDigital(codigo, nome, autor, totalLicencas, licencasEmUso);
+        livros.add(ld);
+        System.out.println("Livro cadastrado com sucesso!");
     }
 
-    public Leitor cadastrarLeito(int id, String nome, int emprestimosAtivos){
-        return new Leitor(id, nome, emprestimosAtivos);
+    public void cadastrarLeitor(int id, String nome, List<Emprestimo> emprestimosAtivos){
+        Leitor lt = new Leitor(id, nome, emprestimosAtivos);
+        leitores.add(lt);
+        System.out.println("Leitor cadastrado com sucesso!");
+    }
+
+    private Livro buscarLivro(int codigo) {
+        for (Livro l : livros) {
+            if (l.getCodigo() == codigo) {
+                return l;
+            }
+        }
+        return null;
+    }
+
+    private Leitor buscarLeitor(int id){
+        for (Leitor l : leitores){
+            if (l.getId() == id){
+                return l;
+            }
+        }
+        return null;
     }
 
     public void listarLivros(){
-        for (Livro l : listaLivros){
-            System.out.printf("Código: %d | Nome: %s | Autor: %s %n");
+        for (Livro l : livros){
+            System.out.printf("Código: %d | Nome: %s | Autor: %s %n", l.getCodigo(), l.getNome(), l.getAutor());
         }
     }
 
-    public String emprestar(Livro livro, Leitor leitor, int codigo, int idLeitor, LocalDate hoje){
-        if (!(livro.getCodigo() == codigo)){
+    public String emprestar(int codigoLivro, int idLeitor, LocalDate hoje){
+        Livro lv = buscarLivro(codigoLivro);
+        Leitor lt = buscarLeitor(idLeitor);
+
+        if (lv == null){
             return "Livro não encontrado.";
         }
-        if (!(leitor.getId() == idLeitor)){
-            return "Leitor não encontrado";
+
+        if (lt == null){
+            return "Leitor não encontrado.";
         }
-        if (!livro.isDisponivel()){
-            return "Livro não está disponível para empréstimo";
-        }
-        if (!leitor.limiteDeEmprestimo()){
+
+        if (!lt.podePegarMais()){
             return "Leitor não pode pedir empréstimo de mais um livro antes de devolver o que tem.";
         }
-        if ()
+
+        if (!lv.isDisponivel()){
+            return "Livro não está disponível para empréstimo";
+        }
+
+
 
     }
 }

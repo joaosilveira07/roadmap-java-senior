@@ -24,4 +24,14 @@ public class LivroDigital extends Livro{
     public boolean isDisponivel(){
         return licencasEmUso < totalLicencas;
     }
+
+    @Override
+    public void registrarSaida(){
+        this.licencasEmUso++;
+    }
+
+    @Override
+    public void registrarEntrada(){
+        this.licencasEmUso--;
+    }
 }

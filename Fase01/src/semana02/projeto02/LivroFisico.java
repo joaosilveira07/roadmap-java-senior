@@ -29,4 +29,14 @@ public class LivroFisico extends Livro{
     public boolean isDisponivel(){
         return disponivel;
     }
+
+    @Override
+    public void registrarSaida(){
+        this.disponivel = false;
+    }
+
+    @Override
+    public void registrarEntrada(){
+        this.disponivel = true;
+    }
 }
